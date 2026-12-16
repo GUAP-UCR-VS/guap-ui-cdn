@@ -1,0 +1,25 @@
+@import "glightbox/dist/css/glightbox.min.css";
+
+// Затемнение фона в глубоком корпоративном оттенке
+.goverlay {
+    background: rgba(15, 23, 42, 0.92);
+}
+
+// Подписи к слайдам в фирменной типографике
+.gslide-description {
+    background: #fff;
+    font-family: "Roboto", Arial, sans-serif;
+
+    .gslide-title {
+        font-family: "Roboto", Arial, sans-serif;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 0.35rem;
+    }
+
+    .gslide-desc {
+        font-family: "Roboto", Arial, sans-serif;
+        font-weight: 300;
+        color: #334155;
+    }
+}

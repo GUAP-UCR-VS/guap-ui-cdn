@@ -1,0 +1,43 @@
+/*
+ *  rev 2026-12-16
+ *  Переопределение переменных Bootstrap 5.3.9 под корпоративный стиль ГУАП
+ */
+
+$primary: $guap-blue;
+$secondary: #4c4c4c; // $guap-purple-mid;
+$accent: $guap-crimson;
+
+$theme-colors: (
+    "primary": $primary,
+    "secondary": $secondary,
+    "accent": $accent,
+    "success": #009a49,
+    "info": #0098aa,
+    "warning": #ff6418,
+    "danger": #e70f47,
+    "light": #f4f6f9,
+    "dark": #222222
+);
+
+//--- Типографика по брендбуку ГУАП
+
+$font-family-sans-serif: $guap-font-base;
+$font-family-monospace: $guap-font-mono;
+
+$font-weight-base: 300; // Roboto Light для наборного текста
+$headings-font-weight: 700; // Roboto Bold для заголовков
+$headings-color: #1a1a1a;
+$body-color: #222222;
+
+//Строгая геометрия интерфейса
+$border-radius: 0.25rem;
+$border-radius-sm: 0.2rem;
+$border-radius-lg: 0.5rem;
+$enable-shadows: false;
+$enable-negative-margins: true;
+
+// Ссылки и кнопки
+$link-color: $guap-blue;
+$link-decoration: none;
+$link-hover-decoration: underline;
+$btn-font-weight: 400; // Roboto Regular для акцентов и кнопок

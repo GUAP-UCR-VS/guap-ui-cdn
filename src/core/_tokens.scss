@@ -1,0 +1,38 @@
+// Токены брендбука ГУАП 
+
+// Основные цвета бренда (Руководство, стр. 30-31)
+$guap-blue: #005aaa; // Pantone 300 — основной технологичный синий
+$guap-purple-mid: #ab3a8d; // 75% точка градиента
+$guap-crimson: #e72b70; // Финальная точка градиента
+$guap-red-logo: #e4003a; // Верхняя точка знака
+$guap-cyan-logo: #00b8ee; // Левая точка знака
+
+// Дополнительная палитра (Руководство, стр. 32)
+$guap-palette: (
+    "blue": #005aaa,
+    "blue-dark": #002c5f,
+    "cyan": #00bef3,
+    "cyan-dark": #0098aa,
+    "green": #009a49,
+    "green-dark": #235937,
+    "orange": #ff6418,
+    "orange-dark": #9c3022,
+    "purple": #502d7f,
+    "purple-dark": #1d1756,
+    "red": #e70f47,
+    "red-dark": #8b2346,
+    "yellow": #e7e514,
+    "yellow-dark": #898700
+);
+
+// Фирменный градиент (синий слева/снизу -> фиолетово-малиновый справа/сверху)
+$guap-gradient-main: linear-gradient(90deg, $guap-blue 0%, $guap-purple-mid 75%, $guap-crimson 100%);
+$guap-gradient-vertical: linear-gradient(0deg, $guap-blue 0%, $guap-purple-mid 75%, $guap-crimson 100%);
+
+// Шрифты
+$guap-font-base: "Roboto", Arial, sans-serif;
+$guap-font-mono: "Roboto Mono", monospace;
+
+// Параметры фирменной фоторамки (Руководство, стр. 42)
+$guap-frame-radius-lg: 2.25rem;
+$guap-frame-radius-sm: 0.375rem;

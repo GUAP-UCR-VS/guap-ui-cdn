@@ -1,0 +1,22 @@
+/*
+ *  rev 2026-12-16
+ *  Предотвращение скачков вёрстки (FOUC/CLS) до загрузки ленивых JS-аддонов
+ */
+
+
+// Слайдер Swiper (удерживает слайды в границах контейнера до инициализации)
+[data-swiper]:not(.swiper-initialized) {
+    overflow: hidden;
+    opacity: 0.99;
+}
+
+// Мультиселект Tom Select (не даёт <select multiple> растягиваться на 4 строки до замены)
+select[data-select][multiple]:not(.tomselected) {
+    height: calc(1.5em + 0.75rem + 2px);
+    overflow: hidden;
+}
+
+// Визуальный редактор CKEditor (резервирует высоту под панель инструментов)
+textarea[data-editor]:not([data-editor-ready]) {
+    min-height: 12rem;
+}

@@ -1,0 +1,56 @@
+// Карта градиентов институтов и факультетов 
+
+@use "sass:map";
+@use "tokens" as *;
+
+// Единая карта подразделений ГУАП
+$guap-departments: (
+    "default": (dir: 90deg, stops: (#005aaa 0%, #ab3a8d 75%, #e72b70 100%)),
+    "ifpti": (dir: 90deg, stops: (rgb(0, 90, 170), rgb(0, 190, 243))),
+    "i1": (dir: 90deg, stops: (rgb(80, 45, 127), rgb(0, 190, 243))),
+    "i2": (dir: 90deg, stops: (rgb(156, 48, 34), rgb(255, 100, 24))),
+    "i3": (dir: 90deg, stops: (rgb(139, 35, 70), rgb(231, 15, 71))),
+    "i4": (dir: 90deg, stops: (rgb(80, 45, 127), rgb(0, 152, 170))),
+    "hf": (dir: 90deg, stops: (rgb(0, 90, 170) 0%, rgb(0, 152, 170) 50%, rgb(255, 100, 24) 100%)),
+    "vuc": (dir: 0deg, stops: (rgb(231, 15, 71), rgb(80, 45, 127))),
+    "i8": (dir: 90deg, stops: (rgb(80, 45, 127), rgb(255, 100, 24))),
+    "indo": (dir: 90deg, stops: (rgb(0, 44, 95) 0%, rgb(255, 100, 24) 50%, rgb(231, 229, 20) 100%)),
+    "fdpo": (dir: 90deg, stops: (#0c54a0, #59489a)),
+    "fspo": (dir: 90deg, stops: (rgb(139, 35, 70) 0%, rgb(0, 90, 170) 50%, rgb(0, 190, 243) 100%)),
+    "igf": (dir: 90deg, stops: (rgb(0, 90, 170), rgb(231, 15, 71)))
+);
+
+:root {
+    @each $key, $config in $guap-departments {
+        $dir: map.get($config, dir);
+        $stops: map.get($config, stops);
+        $var-name: if(sass($key =="default"): "--guap-bg"; else: "--guap-#{$key}-bg");
+        #{$var-name}: linear-gradient(#{$dir}, #{$stops});
+    }
+}
+
+@each $key, $config in $guap-departments {
+    $class-name: if(sass($key =="default"): ".guap-bg"; else: ".guap-#{$key}-bg");
+    $var-name: if(sass($key =="default"): "--guap-bg"; else: "--guap-#{$key}-bg");
+
+    #{$class-name} {
+        --bs-heading-color: inherit;
+        background-image: var(#{$var-name});
+        color: #fff;
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .h1,
+        .h2,
+        .h3,
+        .h4,
+        .h5,
+        .h6 {
+            color: inherit;
+        }
+    }
+}

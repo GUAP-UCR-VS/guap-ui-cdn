@@ -1,0 +1,65 @@
+/*
+ *  rev 2026-12-16
+ *  Подключение локальных шрифтов и guap-icons 
+ */
+
+$fonts-path: "../../assets/fonts";
+
+//--- Roboto — единственный основной шрифт бренда ГУАП
+@font-face {
+  font-family: "Roboto";
+  src: url("#{$fonts-path}/Roboto/Roboto-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("#{$fonts-path}/Roboto/Roboto-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("#{$fonts-path}/Roboto/Roboto-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("#{$fonts-path}/Roboto/Roboto-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+//--- Roboto Mono — только для технических блоков кода (<pre>, <code>)
+@font-face {
+  font-family: "Roboto Mono";
+  src: url("#{$fonts-path}/Roboto_Mono/RobotoMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+// Утилитарные классы гарнитур
+.font-roboto {
+  font-family: "Roboto", Arial, sans-serif !important;
+}
+
+.font-robotomono {
+  font-family: "Roboto Mono", monospace !important;
+}
+
+// .font-robotocondensed {
+//     font-family: "Roboto Condensed", Arial, sans-serif !important;
+// }
+
+// .font-opensans {
+//     font-family: "Open Sans", Arial, sans-serif !important;
+// }

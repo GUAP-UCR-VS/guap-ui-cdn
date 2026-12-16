@@ -1,0 +1,57 @@
+@import "prismjs/themes/prism.css";
+@import "prismjs/plugins/line-numbers/prism-line-numbers.css";
+@import "prismjs/plugins/toolbar/prism-toolbar.css";
+
+pre[class*="language-"] {
+    margin: 1.5rem 0;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+    background: var(--bs-light) !important;
+    font-family: "Roboto Mono", monospace;
+    font-size: 0.85rem;
+    line-height: 1.55;
+
+    // Убираем лишнюю белую подложку у операторов из дефолтной темы
+    .token.operator,
+    .token.entity,
+    .token.url {
+        background: transparent !important;
+    }
+}
+
+// Стилизация штатного тулбара Prism под аккуратную кнопку
+div.code-toolbar>.toolbar {
+    top: 0.5rem;
+    right: 0.5rem;
+
+    >.toolbar-item>button,
+    >.toolbar-item>a,
+    >.toolbar-item>span {
+        padding: 0.2rem 0.6rem;
+        border: 1px solid var(--bs-border-color);
+        border-radius: var(--bs-border-radius-sm);
+        background: #fff;
+        color: var(--bs-body-color);
+        font-family: "Roboto", Arial, sans-serif;
+        font-size: 0.75rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+        &:hover,
+        &:focus {
+            background: var(--bs-primary);
+            border-color: var(--bs-primary);
+            color: #fff;
+        }
+    }
+}
+
+// Инлайн-код внутри обычного текста
+:not(pre)>code[class*="language-"] {
+    padding: 0.15em 0.4em;
+    border-radius: var(--bs-border-radius-sm);
+    background: var(--bs-light) !important;
+    font-family: "Roboto Mono", monospace;
+    font-size: 0.875em;
+}

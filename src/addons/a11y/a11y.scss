@@ -1,0 +1,136 @@
+// rev 2026-12-14
+
+// Панель управления вверху экрана
+.guap-a11y-bar {
+    background: #f8f9fa;
+    border-bottom: 2px solid #000;
+    color: #000;
+    padding: 0.75rem 0;
+    font-family: Arial, sans-serif !important;
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+    letter-spacing: normal !important;
+    z-index: 1090;
+
+    .btn-a11y {
+        border: 1px solid #000;
+        background: #fff;
+        color: #000;
+        padding: 0.25rem 0.6rem;
+        font-weight: 700;
+        cursor: pointer;
+
+        &.active {
+            outline: 3px solid #005aaa;
+            outline-offset: 1px;
+        }
+    }
+
+    .btn-a11y-theme-black {
+        background: #000;
+        color: #fff;
+    }
+
+    .btn-a11y-theme-blue {
+        background: #9dd1ff;
+        color: #063462;
+    }
+
+    .btn-a11y-theme-beige {
+        background: #f7f3d6;
+        color: #4d4b43;
+    }
+}
+
+// 1. Масштабирование шрифта (весь Bootstrap на rem масштабируется сам)
+html[data-a11y-size="md"] {
+    font-size: 18px !important;
+}
+
+html[data-a11y-size="lg"] {
+    font-size: 21px !important;
+}
+
+html[data-a11y-size="xl"] {
+    font-size: 24px !important;
+}
+
+// 2. Шрифт с засечками / без засечек и интервалы
+html[data-a11y-font="serif"] body {
+    font-family: "Times New Roman", Georgia, serif !important;
+}
+
+html[data-a11y-spacing="md"] body {
+    letter-spacing: 0.08em !important;
+    line-height: 1.75 !important;
+}
+
+html[data-a11y-spacing="lg"] body {
+    letter-spacing: 0.15em !important;
+    line-height: 2 !important;
+}
+
+// 3. Режимы изображений
+html[data-a11y-images="grayscale"] img,
+html[data-a11y-images="grayscale"] svg {
+    filter: grayscale(100%) !important;
+}
+
+html[data-a11y-images="off"] img:not(.guap-a11y-keep) {
+    display: none !important;
+}
+
+// 4. Контрастные цветовые схемы (переопределяем переменные Bootstrap и убираем градиенты)
+@mixin a11y-palette($bg, $fg, $border) {
+    --bs-body-bg: #{$bg};
+    --bs-body-color: #{$fg};
+    --bs-primary: #{$fg};
+    --bs-secondary: #{$fg};
+    --bs-link-color: #{$fg};
+    --bs-link-hover-color: #{$fg};
+    --bs-border-color: #{$border};
+
+    body,
+    header,
+    footer,
+    main,
+    section,
+    .card,
+    .navbar,
+    .dropdown-menu,
+    .modal-content,
+    .alert,
+    .table {
+        background: #{$bg} !important;
+        background-image: none !important;
+        color: #{$fg} !important;
+        border-color: #{$border} !important;
+    }
+
+    a {
+        color: #{$fg} !important;
+        text-decoration: underline !important;
+    }
+
+    .btn {
+        background: #{$bg} !important;
+        color: #{$fg} !important;
+        border: 2px solid #{$border} !important;
+    }
+}
+
+html[data-a11y-theme="white"] {
+    @include a11y-palette(#ffffff, #000000, #000000);
+}
+
+html[data-a11y-theme="black"] {
+    @include a11y-palette(#000000, #ffffff, #ffffff);
+}
+
+html[data-a11y-theme="blue"] {
+    @include a11y-palette(#9dd1ff, #063462, #063462);
+}
+
+html[data-a11y-theme="beige"] {
+    @include a11y-palette(#f7f3d6, #4d4b43, #4d4b43);
+}

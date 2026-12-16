@@ -1,0 +1,118 @@
+/*
+ *  rev 2026-12-16
+ *  Расширения и новые компоненты в парадигме Bootstrap
+ */
+
+//--- Подзаголовок внутри заголовков или абзацев
+
+.text-sub {
+    display: block;
+    margin: 0.25rem 0;
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--bs-secondary-color);
+}
+
+h1,
+h2,
+h3,
+h4 {
+    .text-sub {
+        margin: 0.2em 0;
+        font-size: 0.65em;
+        font-weight: 400;
+    }
+}
+
+//--- Якорные ссылки у заголовков (.anchor)
+
+.anchor {
+    .anchor-link {
+        text-decoration: none !important;
+        margin-left: 0.35rem;
+        opacity: 0.2;
+        font-size: 0.8em;
+        font-weight: 400;
+        color: var(--bs-primary);
+        transition: opacity 0.15s ease;
+    }
+
+    &:hover .anchor-link,
+    &:focus-within .anchor-link {
+        opacity: 1;
+    }
+}
+
+//--- Списки с иконками (.list-icon)
+
+ul.list-icon {
+    --list-icon: "\F26A"; // По умолчанию галочка из Bootstrap Icons
+    --list-icon-font: "bootstrap-icons";
+    --list-icon-size: 1em;
+    --list-icon-color: var(--bs-primary);
+
+    list-style: none;
+    padding-left: 0;
+
+    >li {
+        display: flex;
+        align-items: baseline;
+        padding-left: 0;
+        gap: 0.6em;
+
+        &::before {
+            content: var(--list-icon);
+            font-family: var(--list-icon-font);
+            color: var(--list-icon-color);
+            font-size: var(--list-icon-size);
+            flex-shrink: 0;
+        }
+    }
+}
+
+/* Готовые пресеты маркеров для списков */
+
+ul.list-icon-arrow {
+    --list-icon: "\F138";
+}
+
+ul.list-icon-dot {
+    --list-icon: "\F287";
+}
+
+//--- Многоколоночная вёрстка контента (.columns-2 .. .columns-6)
+
+@for $column1 from 2 through 6 {
+    .columns-#{$column1} {
+        column-count: 1;
+        column-gap: 1.5rem;
+
+        @if $column1 >=2 {
+            @media (min-width: 768px) {
+                column-count: 2;
+            }
+        }
+
+        @if $column1 >=3 {
+            @media (min-width: 992px) {
+                column-count: min($column1, 3);
+            }
+        }
+
+        @if $column1 >=4 {
+            @media (min-width: 1200px) {
+                column-count: min($column1, 4);
+            }
+        }
+
+        @if $column1 >=5 {
+            @media (min-width: 1400px) {
+                column-count: $column1;
+            }
+        }
+
+        >* {
+            break-inside: avoid;
+        }
+    }
+}

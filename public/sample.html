@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru" data-cookie-policy="/privacy" data-cookie-scope="guap-v1">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GUAP UI CDN — Тестовый стенд</title>
+
+    <link rel="stylesheet" href="./site.min.css" />
+</head>
+
+<body>
+
+    <div class="bg-light border-bottom py-2">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span class="small text-secondary fw-normal">Стенд проверки ядра GUAP UI CDN</span>
+            <button type="button" class="btn btn-sm btn-outline-primary" data-a11y-toggle>
+                <i class="bi bi-eye me-1"></i> Версия для слабовидящих
+            </button>
+        </div>
+    </div>
+
+    <header class="guap-bg py-5 mb-5">
+        <div class="container">
+            <span class="badge bg-white text-primary mb-2">Брендбук ГУАП</span>
+            <h1 class="display-6 fw-bold mb-2">Единая дизайн-система и внутренний CDN</h1>
+            <p class="lead mb-0 opacity-75">Проверка типографики Roboto, фирменных элементов и автоподгрузки модулей.</p>
+        </div>
+    </header>
+
+    <main class="container mb-5">
+
+
+
+        <section class="content mb-5">
+
+            <h2 id="typography">Типографика, списки и таблицы</h2>
+            <p>
+                Основной наборный текст выполнен шрифтом <strong>Roboto Light (300)</strong>, подзаголовки —
+                <span class="fw-normal">Roboto Regular (400)</span>, а заголовки — <strong>Roboto Bold (700)</strong>.
+            </p>
+
+            <blockquote>
+                Цитата в текстовом блоке: ширина строки ограничена 65–75 символами для комфортного чтения длинных регламентов и новостей.
+            </blockquote>
+
+            <h3>Списки с иконками и колонки</h3>
+            <ul class="theme-icon-list theme-columns-3 my-3">
+                <li>Автоматическая обёртка таблиц</li>
+                <li>Якорные ссылки на заголовках</li>
+                <li>Ленивая загрузка плагинов</li>
+                <li>Поддержка панели ГОСТ</li>
+                <li>Локальные шрифты WOFF2</li>
+                <li>Единые токены с Blazor</li>
+            </ul>
+
+        </section>
+
+
+
+        <section class="mb-5">
+            <h2 class="anchor mb-3">Фирменные элементы брендбука</h2>
+            <hr class="guap-line mb-4" />
+
+            <div class="row g-4 align-items-center">
+                <div class="col">
+                    <div class="guap-line-start mb-4">
+                        <h4 class="mb-1">Вертикальная градиентная линейка</h4>
+                        <p class="text-secondary mb-0">Используется для выделения ключевых тезисов и заголовков разделов.</p>
+                    </div>
+                    <div class="guap-callout">
+                        <h5 class="fw-bold text-primary mb-2">Фирменная рамка с разрывом (.guap-callout)</h5>
+                        <p class="mb-0">Градиентная обводка с разрывом в правом верхнем углу, реализованная на чистом CSS без растровых картинок.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section class="mb-5">
+            <h2 class="anchor mb-3">Градиенты институтов и подразделений</h2>
+            <div class="row g-3">
+                <div class="col-6 col-md-3">
+                    <div class="p-3 pb-5 guap-photo-frame shadow-sm guap-bg fw-normal">ГУАП (Основной)</div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 pb-5 guap-photo-frame shadow-sm guap-ifpti-bg fw-normal">ИФПТИ</div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 pb-5 guap-photo-frame shadow-sm guap-i1-bg fw-normal">Институт №1</div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 pb-5 guap-photo-frame shadow-sm guap-i2-bg fw-normal">Институт №2</div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 pb-5 guap-photo-frame shadow-sm guap-i3-bg fw-normal">Институт №3</div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 pb-5 guap-photo-frame shadow-sm guap-i4-bg fw-normal">Институт №4</div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 pb-5 guap-photo-frame shadow-sm guap-hf-bg fw-normal">Гуманитарный ф-т</div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 pb-5 guap-photo-frame shadow-sm guap-vuc-bg fw-normal">ВУЦ</div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 pb-5 guap-photo-frame shadow-sm guap-i8-bg fw-normal">Институт №8</div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 pb-5 guap-photo-frame shadow-sm guap-indo-bg fw-normal">ИНДО</div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 pb-5 guap-photo-frame shadow-sm guap-fdpo-bg fw-normal">ФДПО</div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 pb-5 guap-photo-frame shadow-sm guap-fspo-bg fw-normal">ФСПО</div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section class="mb-5">
+            <h2 class="anchor mb-3">Автозагрузка Swiper (пресет cards)</h2>
+            <div class="swiper swiper-pagination-outside" data-swiper="cards">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Карточка 1</h5>
+                                <p class="card-text">Проверка адаптивной сетки слайдера 1 → 2 → 3 → 4.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Карточка 2</h5>
+                                <p class="card-text">Скрипт и стили Swiper подгрузились автоматически по атрибуту.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Карточка 3</h5>
+                                <p class="card-text">Кнопки навигации и пагинация стилизованы под цвет бренда.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Карточка 4</h5>
+                                <p class="card-text">Соседние слайды выравниваются по высоте контейнера.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Карточка 5</h5>
+                                <p class="card-text">Пятый слайд для проверки прокрутки.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </section>
+
+
+
+        <section class="mb-5">
+            <h2 class="anchor mb-3">Автозагрузка галереи (GLightbox)</h2>
+
+            <!-- Группа фотографий (листаются стрелками в одном окне) -->
+            <div class="row g-3" data-gallery="campus-album">
+                <div class="col-6 col-md-4">
+                    <a href="https://guap.ru/content/sveden/buildings/bm67.jpg?s=full" data-title="Корпус на Б. Морской 67 (главный корпус)" data-description="В главном корпусе университета располагаются ректорат, административные, учебные и научные подразделения вуза, большинство деканатов, а также приемная комиссия. Здание было построено в 1847 году для офицерского корпуса казарм лейб-гвардии конного полка.">
+                        <img src="https://guap.ru/content/sveden/buildings/bm67.jpg?s=xs" class="img-fluid rounded" alt="Фото 1" />
+                    </a>
+                </div>
+                <div class="col-6 col-md-4">
+                    <a href="https://guap.ru/content/sveden/buildings/gast15.jpg?s=full" data-title="Корпус на Гастелло 15 (Чесменский дворец)" data-description="В корпусе располагаются кафедры института фундаментальной подготовки и технологических инноваций (институт ФПТИ), гуманитарного факультета. Здание — бывший путевой дворец Екатерины II (Чесменский дворец) — является памятником архитектуры XVIII века.">
+                        <img src="https://guap.ru/content/sveden/buildings/gast15.jpg?s=xs" class="img-fluid rounded" alt="Фото 2" />
+                    </a>
+                </div>
+                <div class="col-6 col-md-4">
+                    <a href="https://guap.ru/content/sveden/buildings/lens14.jpg?s=full" data-title="Корпус на Ленсовета 14" data-description="В корпусе проводит занятия институт технологий предпринимательства и права и факультет среднего профессионального образования">
+                        <img src="https://guap.ru/content/sveden/buildings/lens14.jpg?s=xs" class="img-fluid rounded" alt="Фото 3" />
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section class="content mb-5">
+            <h2>Автозагрузка подсветки кода (PrismJS)</h2>
+            <p>Пример подключения темы в <code>_Layout.cshtml</code> с автоматической кнопкой копирования:</p>
+
+            <pre><code class="language-cshtml">@page
+@model IndexModel
+&lt;link rel="stylesheet" href="https://guap.ru" /&gt;
+&lt;script src="https://guap.ru" defer&gt;&lt;/script&gt;</code></pre>
+        </section>
+
+
+
+        <section class="mb-5">
+            <h2 class="anchor mb-3">Автозагрузка умных селектов (Tom Select)</h2>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Выбор института с поиском</label>
+                    <select class="form-select" data-select placeholder="...">
+                        <option value="">Выберите подразделение...</option>
+                        <option value="ifpti">ИФПТИ — Институт фундаментальной подготовки</option>
+                        <option value="i1">Институт №1 — Аэрокосмических приборов и систем</option>
+                        <option value="i2">Институт №2 — Радиотехники и инфокоммуникаций</option>
+                        <option value="i3">Институт №3 — Интеллектуальных систем и защиты информации</option>
+                        <option value="i4">Институт №4 — Вычислительных систем и программирования</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Мультивыбор (теги)</label>
+                    <select class="form-select" data-select multiple placeholder="...">
+                        <option value="cs" selected>Программная инженерия</option>
+                        <option value="sec">Информационная безопасность</option>
+                        <option value="ai">Искусственный интеллект</option>
+                        <option value="robo">Робототехника</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section class="content mb-5">
+            <h2>Управление согласием на использование Cookie</h2>
+            <p>
+                На странице с политикой конфиденциальности достаточно разместить пустой блок с атрибутом <code>data-cookie-status</code>:
+            </p>
+            <div data-cookie-status></div>
+        </section>
+
+
+
+    </main>
+
+    <a href="#top" id="totop" aria-label="Наверх"><i class="gi-arrow-marker-up"></i></a>
+    <script src="./site.min.js" defer></script>
+</body>
+
+</html>

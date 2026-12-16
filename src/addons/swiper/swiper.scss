@@ -1,0 +1,51 @@
+// Кастомизация Swiper 
+
+@import "swiper/css";
+@import "swiper/css/navigation";
+@import "swiper/css/pagination";
+
+.swiper {
+    // Фирменные цвета из ядра Bootstrap/ГУАП
+    --swiper-navigation-color: var(--bs-primary);
+    --swiper-navigation-size: 1.5rem;
+    --swiper-pagination-color: var(--bs-primary);
+    --swiper-pagination-bullet-inactive-color: #64748b;
+    --swiper-pagination-bullet-inactive-opacity: 0.35;
+
+    // Стилизация кнопок «Назад / Вперёд» под строгий интерфейс
+    .swiper-button-prev,
+    .swiper-button-next {
+        width: 2.5rem;
+        height: 2.5rem;
+        background-color: rgba(255, 255, 255, 0.92);
+        border: 1px solid var(--bs-border-color);
+        border-radius: 50%;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        transition: background-color 0.15s ease, color 0.15s ease;
+
+        &::after {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        &:hover {
+            background-color: var(--bs-primary);
+            border-color: var(--bs-primary);
+            color: #fff;
+        }
+
+        &.swiper-button-disabled {
+            opacity: 0.25;
+            pointer-events: none;
+        }
+    }
+}
+
+// Вспомогательный модификатор, если пагинацию нужно вынести ниже слайдов, а не поверх фото
+.swiper-pagination-outside {
+    padding-bottom: 2.25rem;
+
+    .swiper-pagination {
+        bottom: 0;
+    }
+}

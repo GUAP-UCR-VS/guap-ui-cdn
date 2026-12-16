@@ -1,0 +1,61 @@
+@echo off
+chcp 65001 >nul
+echo Создание структуры проекта GUAP UI CDN...
+
+:: 1. Создание директорий
+mkdir "public\fonts\Roboto" 2>nul
+mkdir "public\fonts\Roboto_Mono" 2>nul
+mkdir "public\fonts\Roboto_Condensed" 2>nul
+mkdir "public\fonts\Open_Sans" 2>nul
+mkdir "public\fonts\guap-icons" 2>nul
+
+mkdir "src\core" 2>nul
+mkdir "src\themes\site" 2>nul
+mkdir "src\addons\a11y" 2>nul
+mkdir "src\addons\swiper" 2>nul
+mkdir "src\addons\gallery" 2>nul
+mkdir "src\addons\prism" 2>nul
+mkdir "src\addons\select" 2>nul
+mkdir "src\addons\editor" 2>nul
+
+:: 2. Конфиги в корне проекта
+type nul > "package.json"
+type nul > "vite.config.js"
+echo node_modules/> ".gitignore"
+echo dist/>> ".gitignore"
+
+:: 3. Ядро дизайн-системы (src\core)
+echo // Токены брендбука ГУАП > "src\core\_tokens.scss"
+echo // Карта градиентов институтов и факультетов > "src\core\_departments.scss"
+echo // Подключение локальных шрифтов и guap-icons > "src\core\_fonts.scss"
+echo // Фирменные элементы (фоторамка, линейки, рамка с разрывом) > "src\core\_brand-elements.scss"
+
+:: 4. Тема статического сайта (src\themes\site)
+echo // Переопределение переменных Bootstrap 5.3.7 > "src\themes\site\_variables.scss"
+echo // Типографика статей, таблиц, списков .theme-icon-list > "src\themes\site\_content.scss"
+echo // Точка входа CSS сайта > "src\themes\site\site.scss"
+echo // Динамический загрузчик аддонов > "src\themes\site\loader.js"
+echo // Точка входа JS сайта > "src\themes\site\site.js"
+
+:: 5. Ленивые аддоны (src\addons)
+echo // Стили панели доступности (ГОСТ) > "src\addons\a11y\a11y.scss"
+echo // Логика панели доступности (ГОСТ) > "src\addons\a11y\a11y.js"
+
+echo // Кастомизация Swiper > "src\addons\swiper\swiper.scss"
+echo // Инициализация Swiper > "src\addons\swiper\swiper.js"
+
+echo // Кастомизация галереи > "src\addons\gallery\gallery.scss"
+echo // Инициализация галереи > "src\addons\gallery\gallery.js"
+
+echo // Тема подсветки кода PrismJS > "src\addons\prism\prism.scss"
+echo // Инициализация PrismJS > "src\addons\prism\prism.js"
+
+echo // Стили Tom Select под Bootstrap 5 > "src\addons\select\select.scss"
+echo // Инициализация Tom Select > "src\addons\select\select.js"
+
+echo // Конфигурация CKEditor > "src\addons\editor\editor.js"
+
+echo.
+echo Готово! Структура каталогов и файлы успешно созданы.
+echo Следующий шаг: заполните package.json, vite.config.js и выполните npm install.
+pause

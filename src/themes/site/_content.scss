@@ -1,0 +1,131 @@
+/*
+ *  rev 2026-12-16
+ *  Уникальные обособленные конструкции страницы и контентной области
+ */
+
+//--- Адаптивный корневой масштаб (весь Bootstrap на rem масштабируется плавно)
+
+html {
+    font-size: 16px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 17px;
+    }
+}
+
+@media (min-width: 1200px) {
+    html {
+        font-size: 18px;
+    }
+}
+
+body {
+    overflow-y: scroll;
+}
+
+//--- Типографика текстовых страниц и статей
+
+.content {
+
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    li,
+    th,
+    td,
+    dt,
+    dd {
+        max-width: 75ch; // Оптимальная длина строки для чтения
+    }
+
+    h2 {
+        margin: 3rem 0 1rem;
+    }
+
+    h3 {
+        margin: 2.25rem 0 0.85rem;
+    }
+
+    h4 {
+        margin: 1.75rem 0 0.75rem;
+    }
+
+    h5,
+    h6 {
+        margin: 1.25rem 0 0.5rem;
+    }
+
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    ul,
+    ol {
+        padding-left: 1.4em;
+
+        >li {
+            margin: 0.45em 0;
+            padding-left: 0.35em;
+            line-height: 1.45;
+        }
+    }
+
+    blockquote {
+        padding: 1rem 1.25rem;
+        border-left: 4px solid var(--bs-primary);
+        background-color: var(--bs-light);
+        max-width: 65ch;
+        font-size: 1.05rem;
+    }
+
+    table {
+        th {
+            background-color: var(--bs-light);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        td {
+            font-size: 0.92rem;
+            font-weight: 300;
+        }
+    }
+}
+
+//--- Плавающая кнопка «Наверх»
+
+#totop {
+    position: fixed;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: #fff;
+    color: var(--bs-primary);
+    text-decoration: none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1080;
+    opacity: 0.8;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+
+    &:hover,
+    &:focus {
+        opacity: 1;
+        transform: translateY(-2px);
+    }
+}
