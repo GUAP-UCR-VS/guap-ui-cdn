@@ -22,7 +22,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Портал ГУАП</title>
-  <link rel="stylesheet" href="https://guap.ru" />
+  <link rel="stylesheet" href="./site.min.css" />
 </head>
 <body>
 
@@ -38,7 +38,7 @@
     <i class="bi bi-arrow-up"></i>
   </a>
 
-  <script src="https://guap.ru" defer></script>
+  <script src="./site.min.js" defer></script>
 </body>
 </html>
 ```
@@ -87,6 +87,13 @@
 | **Галерея (`gallery`)** | `data-gallery` на контейнере или ссылке `<a>` | Открывает фото и видео в лайтбоксе GLightbox. Подписи задаются через `data-title` и `data-description`. |
 | **Подсветка кода (`prism`)** | `<pre><code class="language-...">` | Подсвечивает синтаксис (C#, Razor, SQL, JS, HTML, CSS/SCSS, JSON), нумерует строки и добавляет кнопку «Копировать». |
 | **Умные селекты (`select`)** | `<select data-select>` | Подключает поиск и теги на базе Tom Select в стиле Bootstrap 5 (поддерживает `multiple`, `<optgroup>`, `data-clearable`, `data-create`). |
+| **Календарь и время (`dtp`)** | `<input data-dtp="date \| time \| datetime \| range">` | Собственный лёгкий выбор даты, времени и периода без внешних зависимостей (кнопочные сетки, ввод с клавиатуры, подсветка выходных/праздников РФ, вывод ISO-формата для ASP.NET Core). |
+
+### Настройка календаря и времени (`dtp`)
+* Атрибут `data-dtp` принимает значения: `date` (по умолчанию), `time`, `datetime`, `range`.
+* Оригинальный `<input>` автоматически переводится в `type="hidden"` и хранит строгий ISO-формат (`YYYY-MM-DD`, `HH:mm`, `YYYY-MM-DDTHH:mm` или `YYYY-MM-DD/YYYY-MM-DD`), а пользователь работает с отформатированным полем (`ДД.ММ.ГГГГ ЧЧ:ММ`).
+* Поддерживает нативные атрибуты `min` / `max` (или `data-min-date` / `data-max-date`) для ограничения диапазона доступных дат.
+* Дополнительные праздничные и рабочие субботы можно передать через `window.guapDtpHolidays` / `window.guapDtpWorkdays` или атрибуты поля `data-holidays='[...]'` / `data-workdays='[...]'`.
 
 ### Настройка модуля Cookie (152-ФЗ)
 * На теге `<html>` можно указать:

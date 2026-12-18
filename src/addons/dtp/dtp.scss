@@ -1,0 +1,254 @@
+@use "../../core/tokens" as *;
+
+// Базовые параметры пропорций календаря
+$dtp-font-size: 0.82rem;
+$dtp-cell-size: 1.85rem; // Базовый размер ячейки дня
+$dtp-gap: 0.125rem; // Минимальный зазор между ячейками (2px)
+$dtp-padding: 0.6rem; // Внутренний отступ попапа
+$dtp-width: (
+    $dtp-cell-size * 7) + ($dtp-gap * 6) + ($dtp-padding * 2
+); // Ширина = ровно 7 ячеек + отступы
+$dtp-time-width: (
+    $dtp-cell-size * 6) + ($dtp-padding * 2
+);
+
+.guap-dtp-popup {
+    position: fixed;
+    z-index: 1090;
+    width: $dtp-width;
+    max-height: calc(100vh - 1rem);
+    overflow-y: auto;
+    padding: $dtp-padding;
+    background-color: var(--bs-body-bg, #fff);
+    color: var(--bs-body-color, #222);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: var(--bs-border-radius, 0.25rem);
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.14);
+    font-family: $guap-font-base;
+    font-size: $dtp-font-size;
+    line-height: 1.2;
+    user-select: none;
+
+    &.is-time-only {
+        width: $dtp-time-width;
+    }
+
+    // Шапка навигации (< Октябрь 2026 >)
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: $dtp-padding * 0.6;
+        gap: $dtp-gap;
+    }
+
+    &__nav-btn,
+    &__title-btn {
+        border: 0;
+        background: transparent;
+        color: var(--bs-link-color, #{$guap-blue});
+        border-radius: var(--bs-border-radius-sm, 0.2rem);
+        padding: ($dtp-padding * 0.35) ($dtp-padding * 0.75);
+        font-weight: 400;
+        line-height: 1.1;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+
+        &:hover {
+            background-color: var(--bs-light, #f4f6f9);
+        }
+    }
+
+    // Сетка дней недели и чисел (7 колонок)
+    &__weekdays,
+    &__days {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: $dtp-gap;
+        text-align: center;
+    }
+
+    &__weekdays {
+        margin-bottom: $dtp-gap * 1.5;
+        font-size: $dtp-font-size * 0.9;
+        font-weight: 700;
+        color: var(--bs-body-color, #222);
+        opacity: 0.25;
+
+        span {
+            padding: ($dtp-gap * 1.5) 0;
+
+            &.is-weekend {
+                color: var(--bs-danger, #e70f47);
+            }
+        }
+    }
+
+    &__cell {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: $dtp-cell-size;
+        padding: 0;
+        border: 1px solid transparent;
+        border-radius: var(--bs-border-radius-sm, 0.2rem);
+        background: transparent;
+        color: var(--bs-link-color, #{$guap-blue});
+        font-weight: 400;
+        cursor: pointer;
+        transition: background-color 0.12s ease, color 0.12s ease;
+
+        &:hover:not(:disabled):not(.is-selected) {
+            background-color: var(--bs-light, #f4f6f9);
+        }
+
+        &.is-weekend {
+            color: var(--bs-danger, #e70f47);
+        }
+
+        &.is-other-month {
+            color: var(--bs-secondary-color, #adb5bd);
+            opacity: 0.65;
+
+            &.is-weekend {
+                color: var(--bs-danger, #e70f47);
+                opacity: 0.55;
+            }
+        }
+
+        &.is-today {
+            border-color: var(--bs-secondary-color, #6c757d);
+            color: var(--bs-body-color, #222);
+        }
+
+        &.is-in-range {
+            background-color: rgba($guap-blue, 0.12);
+            border-radius: 0;
+        }
+
+        &.is-selected {
+            background-color: var(--bs-primary, #{$guap-blue}) !important;
+            border-color: var(--bs-primary, #{$guap-blue}) !important;
+            color: #fff !important;
+        }
+
+        &:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+    }
+
+    // Сетка месяцев и годов (3x4)
+    &__grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: $dtp-gap * 2;
+
+        .guap-dtp-popup__cell {
+            height: $dtp-cell-size * 1.15;
+        }
+    }
+
+    // Сетка выбора часов (6x4) и минут (6x2)
+    &__grid-6 {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: $dtp-gap * 1.5;
+
+        .guap-dtp-popup__cell {
+            height: $dtp-cell-size * 1.05;
+            font-size: $dtp-font-size * 0.95;
+        }
+    }
+
+    // Компактный блок спиннера времени
+    &__time-box {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: $dtp-gap * 1.5;
+    }
+
+    &__time-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+
+        .guap-dtp-popup__nav-btn {
+            padding: ($dtp-gap * 0.8) ($dtp-padding * 0.6);
+            font-size: $dtp-font-size * 0.9;
+        }
+    }
+
+    &__time-val {
+        min-width: $dtp-cell-size * 1.15;
+        padding: ($dtp-gap * 1.2) ($dtp-padding * 0.5);
+        border: 0;
+        border-radius: var(--bs-border-radius-sm, 0.2rem);
+        background: transparent;
+        color: var(--bs-link-color, #{$guap-blue});
+        font-size: $dtp-font-size * 1.15;
+        font-weight: 500;
+        line-height: 1.1;
+        text-align: center;
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--bs-light, #f4f6f9);
+        }
+    }
+
+    &__time-sep {
+        font-weight: 700;
+        color: var(--bs-secondary-color, #6c757d);
+    }
+
+    // Нижняя панель с кнопками
+    &__footer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: $dtp-padding * 0.65;
+        margin-top: $dtp-padding * 0.75;
+        padding-top: $dtp-padding * 0.75;
+        border-top: 1px solid var(--bs-border-color, #dee2e6);
+
+        &.is-split {
+            justify-content: space-between;
+        }
+    }
+
+    &__footer-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: $dtp-gap;
+    }
+
+    &__action-row {
+        display: flex;
+        gap: $dtp-gap * 2;
+    }
+
+    &__link-btn {
+        border: 0;
+        background: transparent;
+        color: var(--bs-link-color, #{$guap-blue});
+        padding: ($dtp-gap * 1.2) ($dtp-padding * 0.65);
+        border-radius: var(--bs-border-radius-sm, 0.2rem);
+        font-size: $dtp-font-size * 0.95;
+        line-height: 1.2;
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--bs-light, #f4f6f9);
+            text-decoration: underline;
+        }
+    }
+}
+
+input.guap-dtp-display[readonly] {
+    background-color: var(--bs-body-bg, #fff);
+    cursor: pointer;
+}

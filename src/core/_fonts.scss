@@ -1,16 +1,41 @@
 /*
- *  rev 2026-12-16
+ *  rev 2026-12-17
  *  Подключение локальных шрифтов и guap-icons 
  */
 
+// lighter: <300
+// light: 300
+// normal: 400
+// medium: 500
+// semibold: 600
+// bold: 700
+// bolder: >700 
+
 $fonts-path: "../../assets/fonts";
 
-//--- Roboto — единственный основной шрифт бренда ГУАП
+//--- Roboto — основной шрифт бренда ГУАП
+
+// @font-face {
+//   font-family: "Roboto";
+//   src: url("#{$fonts-path}/Roboto/Roboto-Thin.woff2") format("woff2");
+//   font-weight: 100;
+//   font-style: normal;
+//   font-display: swap;
+// }
+
 @font-face {
   font-family: "Roboto";
   src: url("#{$fonts-path}/Roboto/Roboto-Light.woff2") format("woff2");
   font-weight: 300;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("#{$fonts-path}/Roboto/Roboto-LightItalic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
   font-display: swap;
 }
 
@@ -24,9 +49,25 @@ $fonts-path: "../../assets/fonts";
 
 @font-face {
   font-family: "Roboto";
+  src: url("#{$fonts-path}/Roboto/Roboto-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
   src: url("#{$fonts-path}/Roboto/Roboto-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("#{$fonts-path}/Roboto/Roboto-MediumItalic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
   font-display: swap;
 }
 
@@ -38,16 +79,34 @@ $fonts-path: "../../assets/fonts";
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Roboto";
+  src: url("#{$fonts-path}/Roboto/Roboto-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+// @font-face {
+//   font-family: "Roboto";
+//   src: url("#{$fonts-path}/Roboto/Roboto-Black.woff2") format("woff2");
+//   font-weight: 900;
+//   font-style: normal;
+//   font-display: swap;
+// }
+
 //--- Roboto Mono — только для технических блоков кода (<pre>, <code>)
+
 @font-face {
   font-family: "Roboto Mono";
-  src: url("#{$fonts-path}/Roboto_Mono/RobotoMono-Regular.woff2") format("woff2");
+  src: url("#{$fonts-path}/RobotoMono/RobotoMono-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
-// Утилитарные классы гарнитур
+//--- Утилитарные классы гарнитур
+
 .font-roboto {
   font-family: "Roboto", Arial, sans-serif !important;
 }

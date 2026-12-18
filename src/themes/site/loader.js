@@ -68,6 +68,16 @@ const ADDON_REGISTRY = [
     selector: '[data-select]',
     hasCss: true
   },
+  // {
+  //   name: 'datepicker',
+  //   selector: '[data-datepicker]',
+  //   hasCss: true
+  // },
+  {
+    name: 'dtp',
+    selector: '[data-dtp]',
+    hasCss: true
+  },
   {
     name: 'editor',
     selector: '[data-editor]',

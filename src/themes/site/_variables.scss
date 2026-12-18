@@ -24,8 +24,16 @@ $theme-colors: (
 $font-family-sans-serif: $guap-font-base;
 $font-family-monospace: $guap-font-mono;
 
-$font-weight-base: 300; // Roboto Light для наборного текста
+$font-weight-lighter: 300; // Привязываем .fw-lighter к Roboto Light
+$font-weight-light: 300; // Roboto Light
+$font-weight-base: 300; // Основной наборный текст (Roboto Light)
+$font-weight-normal: 400; // Roboto Regular
+$font-weight-medium: 500; // Roboto Medium
+$font-weight-semibold: 500; // Привязываем к Medium (у Roboto нет 600)
+$font-weight-bold: 700; // Roboto Bold
+$font-weight-bolder: 700; // Привязываем .fw-bolder к Roboto Bold
 $headings-font-weight: 700; // Roboto Bold для заголовков
+
 $headings-color: #1a1a1a;
 $body-color: #222222;
 

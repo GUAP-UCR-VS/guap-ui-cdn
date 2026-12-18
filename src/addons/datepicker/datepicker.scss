@@ -1,0 +1,60 @@
+@use "../../core/tokens" as *;
+@import "flatpickr/dist/themes/airbnb.css";
+
+.flatpickr-calendar {
+    font-family: $guap-font-base;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: var(--bs-border-radius, 0.25rem);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.flatpickr-months .flatpickr-month,
+.flatpickr-current-month .flatpickr-monthDropdown-months,
+span.flatpickr-weekday {
+    font-family: $guap-font-base;
+}
+
+.flatpickr-day {
+    font-weight: 400;
+
+    &.today {
+        border-color: var(--bs-primary, #{$guap-blue});
+
+        &:hover,
+        &:focus {
+            background: var(--bs-primary, #{$guap-blue});
+            border-color: var(--bs-primary, #{$guap-blue});
+            color: #fff;
+        }
+    }
+
+    &.selected,
+    &.startRange,
+    &.endRange,
+    &.selected.inRange,
+    &.startRange.inRange,
+    &.endRange.inRange,
+    &.selected:focus,
+    &.startRange:focus,
+    &.endRange:focus,
+    &.selected:hover,
+    &.startRange:hover,
+    &.endRange:hover {
+        background: var(--bs-primary, #{$guap-blue}) !important;
+        border-color: var(--bs-primary, #{$guap-blue}) !important;
+        color: #fff !important;
+    }
+
+    &.inRange {
+        border-color: transparent !important;
+        background: rgba($guap-blue, 0.12) !important;
+        box-shadow: -5px 0 0 rgba($guap-blue, 0.12), 5px 0 0 rgba($guap-blue, 0.12) !important;
+    }
+}
+
+// Гарантируем, что видимый altInput сохраняет фон активного поля Bootstrap (а не выглядит как readonly)
+input.flatpickr-input[readonly],
+input.form-control[readonly].input {
+    background-color: var(--bs-body-bg, #fff);
+    cursor: pointer;
+}

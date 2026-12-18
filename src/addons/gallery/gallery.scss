@@ -1,3 +1,4 @@
+@use "../../core/tokens" as *;
 @import "glightbox/dist/css/glightbox.min.css";
 
 // Затемнение фона в глубоком корпоративном оттенке
@@ -8,17 +9,17 @@
 // Подписи к слайдам в фирменной типографике
 .gslide-description {
     background: #fff;
-    font-family: "Roboto", Arial, sans-serif;
+    font-family: $guap-font-base;
 
     .gslide-title {
-        font-family: "Roboto", Arial, sans-serif;
+        font-family: $guap-font-base;
         font-weight: 700;
         color: #0f172a;
         margin-bottom: 0.35rem;
     }
 
     .gslide-desc {
-        font-family: "Roboto", Arial, sans-serif;
+        font-family: $guap-font-base;
         font-weight: 300;
         color: #334155;
     }

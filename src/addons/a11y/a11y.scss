@@ -1,4 +1,4 @@
-// rev 2026-12-14
+@use "../../core/tokens" as *;
 
 // Панель управления вверху экрана
 .guap-a11y-bar {
@@ -21,7 +21,7 @@
         cursor: pointer;
 
         &.active {
-            outline: 3px solid #005aaa;
+            outline: 3px solid $guap-blue;
             outline-offset: 1px;
         }
     }

@@ -77,6 +77,8 @@ export default defineConfig({
                 'addons/gallery': resolve(__dirname, 'src/addons/gallery/gallery.js'),
                 'addons/prism': resolve(__dirname, 'src/addons/prism/prism.js'),
                 'addons/select': resolve(__dirname, 'src/addons/select/select.js'),
+                //'addons/datepicker': resolve(__dirname, 'src/addons/datepicker/datepicker.js'),
+                'addons/dtp': resolve(__dirname, 'src/addons/dtp/dtp.js'),
                 'addons/browser-check': resolve(__dirname, 'src/addons/browser-check/browser-check.js'),
                 'addons/cookie': resolve(__dirname, 'src/addons/cookie/cookie.js')
             },
